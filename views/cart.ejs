@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <p>hello <%= user.name %></p>
+
+    <table>
+        <tr>
+            <th>
+                name
+            </th>
+            <th>
+                price
+            </th>
+            <th>
+                quantity
+            </th>
+        </tr>
+
+       
+            <% cart.forEach(item => {%>
+ <tr>
+                <td><%= item.product.title %></td>
+                <td><%= item.product.price %></td>
+                <td><%= item.quantity %></td>
+                </tr>
+
+           <% })%>
+        </tr>
+    </table>
+    
+</body>
+</html>

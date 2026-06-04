@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="login()">login</button>
+    <button onclick="profile()">profile</button>
+
+    <script>
+      function login() {
+        fetch(`http://localhost:3000/login`)
+          .then((res) => res.json())
+          .then((res) => localStorage.setItem("token", res));
+      }
+
+      function profile() {
+        fetch(`http://localhost:3000`, {
+          headers: {
+            // authorization:localStorage.getItem("token")
+            authorization: `Bearer ${token}`,
+          },
+        })
+          .then((res) => res.json())
+          .then((res) => localStorage.setItem("token", res));
+      }
+    </script>
+  </body>
+</html>
